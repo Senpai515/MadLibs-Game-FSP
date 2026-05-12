@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mad Libs Editor</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="stamp-title">THE MAD LIBS TRIBUNE</h1>
+            <p class="subtitle">Where Words Go Rogue</p>
+        </header>
+
+        <!-- Screen 1: Input -->
+        <section id="screen-1" class="screen active">
+            <h2>Submit an Article for Redaction</h2>
+            <textarea id="input-text" placeholder="Type or paste your paragraph here..." rows="8"></textarea>
+            <div class="actions">
+                <button id="btn-sample" class="btn secondary">Use Sample</button>
+                <button id="btn-parse" class="btn primary">Redact & Parse!</button>
+            </div>
+            <div id="loading" class="hidden">Consulting the Editor-in-Chief (CoreNLP)...</div>
+        </section>
+
+        <!-- Screen 2: Fill Blanks -->
+        <section id="screen-2" class="screen hidden">
+            <div class="layout-grid">
+                <div class="main-content">
+                    <h2>Fill in the Redactions</h2>
+                    <div class="stats">Blanks to fill: <span id="blank-count">0</span></div>
+                    <div id="blanks-container" class="typewriter-box">
+                        <!-- Dynamically populated -->
+                    </div>
+                    <button id="btn-submit" class="btn primary">Publish Article!</button>
+                </div>
+                <aside id="cheat-sheet">
+                    <h3>Grammar Guide</h3>
+                    <ul>
+                        <li><span class="dot cat-noun"></span><b>[NOUN]:</b> Person, place, thing <i>(city, dog)</i></li>
+                        <li><span class="dot cat-verb"></span><b>[VERB]:</b> Action <i>(run, jumped)</i></li>
+                        <li><span class="dot cat-adjective"></span><b>[ADJECTIVE]:</b> Descriptor <i>(shiny, loud)</i></li>
+                        <li><span class="dot cat-adverb"></span><b>[ADVERB]:</b> Describes action <i>(quickly, very)</i></li>
+                        <li><span class="dot cat-pronoun"></span><b>[PRONOUN]:</b> Replaces noun <i>(he, they)</i></li>
+                        <li><span class="dot cat-preposition"></span><b>[PREPOSITION]:</b> Position <i>(on, under)</i></li>
+                        <li><span class="dot cat-conjunction"></span><b>[CONJUNCTION]:</b> Connector <i>(and, but)</i></li>
+                        <li><span class="dot cat-article"></span><b>[ARTICLE]:</b> Definer <i>(a, the)</i></li>
+                    </ul>
+                </aside>
+            </div>
+        </section>
+
+        <!-- Screen 3: Results -->
+        <section id="screen-3" class="screen hidden">
+            <div class="results-header">
+                <h2>Final Publication</h2>
+                <div class="score-box">Grammar Accuracy: <span id="score">0</span> / <span id="max-score">0</span></div>
+            </div>
+            
+            <div class="result-card">
+                <h3>Your Masterpiece</h3>
+                <div id="result-user" class="typewriter-box"></div>
+            </div>
+            <div class="result-card">
+                <h3>The Original</h3>
+                <div id="result-original" class="typewriter-box dimmed"></div>
+            </div>
+            <button id="btn-restart" class="btn secondary">Redact Another</button>
+        </section>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
